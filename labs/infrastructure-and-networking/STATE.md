@@ -20,8 +20,10 @@
 - Two nodes publish PostgreSQL on IPv4 and IPv6 wildcard addresses; one
   additionally publishes its database administration UI. Reachability has
   not been tested. All three run SSH, Docker, and Samba.
-- Effective host firewall and SSH daemon configuration could not be read
-  without elevated access or an administrative command search path.
+- Elevated audit completed on the selected Linux pilot: UFW inactive,
+  IPv4 and IPv6 host INPUT policies ACCEPT; Docker IPv4 forwarding DROP
+  is distinct from host ingress filtering. SSH accepts public keys and
+  passwords. Other nodes still need elevated audits.
 
 ## Decisions
 
@@ -40,8 +42,10 @@
 
 ## Next actions
 
-1. Complete elevated read-only firewall, SSH and container deployment discovery.
-2. Confirm recovery paths and required services; select a pilot node.
+1. Verify fresh key-only IPv4 management connections, pending UFW rules,
+   IPv6 setting and local recovery access on the selected pilot.
+2. Complete elevated discovery of the remaining nodes; approve and test
+   the pilot host firewall, keeping Docker forwarding separate.
 3. Validate database container persistence and dependencies before changing
    publishing; preserve data and test API/tunnel access.
 4. Apply and verify one approved ingress control at a time, including IPv6.
