@@ -13,10 +13,15 @@
 - Two Windows development machines are available for AI workloads.
 - Machine-specific details and provenance are retained in ignored
   `local/STATE.md` rather than published in this public repository.
-- Read-only Linux discovery is implemented and offline tests pass.
-- The management workstation's hosts file contains the expected laptop
-  aliases. SSH attempts from the managed execution environment failed
-  (name resolution and direct TCP permission errors); no live snapshots yet.
+- Read-only Linux discovery is implemented; all three Linux nodes were
+  inventoried successfully on 2026-12-26 from the management workstation.
+- All three Linux host identities and reserved IPv4 addresses match the
+  inventory snapshots. All have global IPv6 addresses and default routes.
+- Two nodes publish PostgreSQL on IPv4 and IPv6 wildcard addresses; one
+  additionally publishes its database administration UI. Reachability has
+  not been tested. All three run SSH, Docker, and Samba.
+- Effective host firewall and SSH daemon configuration could not be read
+  without elevated access or an administrative command search path.
 
 ## Decisions
 
@@ -25,18 +30,22 @@
 - Evaluate Docker forwarding independently of host firewall rules.
 - Keep printing disabled as a target; defer file sharing and virtualization
   until their requirements are established.
-- Retain existing SSH access and defer remote desktop removal until reviewed.
-- No assumptions about exact RAM, storage, GPU/NPU, or current firewall state.
+- Retain SSH for management from the two reserved Windows workstations.
+  Keep key-based authentication as the target; verify effective settings.
+- No direct LAN or Internet PostgreSQL access: applications consume APIs;
+  administrative SQL access uses authorized SSH tunnels as needed.
+- Owner confirmed router DHCP reservations for all five machines.
+- Defer remote desktop removal until reviewed.
 - No service, power or network changes made during initial repository setup.
 
 ## Next actions
 
-1. Capture current inventory of the Pi and both Linux laptops.
-2. Confirm actual hostnames, DNS/hosts aliases, stable addresses and SSH source(s).
-3. Review the full listener and container exposure matrix, including IPv6.
-4. Approve explicit ingress requirements and recovery plan per node.
-5. Apply and verify one control at a time on the chosen pilot node.
-6. Evaluate CPU/GPU/NPU suitability, UPS monitoring and telemetry exporters.
-7. Add Windows inventory and explore virtualization/dual boot only after baseline.
+1. Complete elevated read-only firewall, SSH and container deployment discovery.
+2. Confirm recovery paths and required services; select a pilot node.
+3. Validate database container persistence and dependencies before changing
+   publishing; preserve data and test API/tunnel access.
+4. Apply and verify one approved ingress control at a time, including IPv6.
+5. Evaluate CPU/GPU/NPU suitability, UPS monitoring and telemetry exporters.
+6. Add Windows inventory and explore virtualization/dual boot only after baseline.
 
 No security or recovery measurement has yet established the hypothesis.

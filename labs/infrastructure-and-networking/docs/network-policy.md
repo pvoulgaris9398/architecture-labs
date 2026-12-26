@@ -1,6 +1,6 @@
 # Proposed network security policy
 
-**Status:** Proposed; not applied.
+**Status:** Management and database access intent approved; implementation pending.
 
 ## Intent
 
@@ -14,8 +14,11 @@ default-deny unsolicited inbound traffic even between LAN peers.
 | SSH administration | Inbound | Approved management addresses | Linux hosts | TCP 22 | Allow |
 | Established/related replies | Both | Existing authorized flows | Peer | Stateful | Allow |
 | Local discovery | Inbound | Local link only | Approved physical interfaces | UDP 5353 | Conditional |
-| Database | Inbound | Approved application clients only | Database endpoint | TCP 5432 | Deny until required |
-| Database admin UI | Inbound | Approved administrators only | Admin endpoint | Deployment-specific | Prefer loopback/SSH tunnel |
+| Database (direct LAN/Internet) | Inbound | Any | Database endpoint | TCP 5432 | Deny |
+| Database (API backend) | Internal | Authorized API service | Database endpoint | TCP 5432 | Allow only within designated service boundary |
+| Database administration | SSH tunnel | Approved administrators | Loopback database endpoint | TCP 5432 via SSH | Allow as needed |
+| Database admin UI | SSH tunnel | Approved administrators | Loopback admin endpoint | Deployment-specific | Allow as needed |
+| Business API | Inbound | Approved application clients | API endpoint | Deployment-specific | Deferred until implemented |
 | Remote desktop | Inbound | Approved administrators only | Designated nodes | Deployment-specific | Deferred |
 | SMB/NFS/printing | Inbound | None by default | All hosts | Service-specific | Deny until approved |
 | Telemetry scrape | Inbound | Approved collector | Designated exporter | Deployment-specific | Deferred |
@@ -29,7 +32,7 @@ retain SSH key authentication and evaluate network segmentation later.
 
 ## Name resolution
 
-Use stable DHCP reservations or verified static addressing. Keep actual
+Use stable router DHCP reservations (confirmed by owner). Keep actual
 mapping in the private inventory. Start with hosts files and consider local
 DNS for `home.arpa` when maintaining mappings becomes burdensome.
 Keep mDNS `.local` separate from unicast `home.arpa`; limit advertisements
@@ -57,6 +60,23 @@ Docker bridge publishing can bypass UFW input filtering. The correct forwarding
 control depends on the installed Docker firewall backend; inspect it before
 selecting a rule chain or nftables policy. Do not disable Docker's firewall
 management as a shortcut.
+
+## Database access target
+
+- API processes on the same host use loopback or a designated private
+  container network; colocated API containers need no published database port.
+- If a host-side SSH tunnel is required, publish the database only on host
+  IPv4 loopback (for example, `127.0.0.1:5432:5432`); do not publish to
+  wildcard IPv4 or IPv6 addresses.
+- Remote applications use authenticated business APIs, not SQL tunnels
+  as their routine integration mechanism. PostgreSQL authentication remains
+  required for administrative access; scope SSH forwarding where practical.
+- Before changing existing containers, identify their Compose definitions,
+  image versions, persistent mounts, backups, and dependent clients. Do not
+  recreate containers or alter data until the recovery plan is approved.
+- Confirm direct SQL connections fail from allowed management and other LAN
+  sources, while authorized SSH forwarding and the API backend still work.
+  Verify both address families and container forwarding paths.
 
 ## Acceptance evidence
 

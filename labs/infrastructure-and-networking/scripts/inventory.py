@@ -16,7 +16,8 @@ def probe(*args, parse_json=False):
         run = subprocess.run(
             args, capture_output=True, text=True, encoding="utf-8",
             errors="replace", timeout=8, check=False,
-            env={**os.environ, "LC_ALL": "C"},
+            env={**os.environ, "LC_ALL": "C",
+                 "PATH": os.environ.get("PATH", os.defpath) + ":/usr/sbin:/sbin"},
         )
     except (OSError, subprocess.TimeoutExpired) as exc:
         return {**result, "status": "unavailable", "error": str(exc)}
