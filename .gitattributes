@@ -1,0 +1,24 @@
+# Automatically detect text files and normalize them to CRLF on checkout
+* text=auto eol=crlf
+
+# Explicitly enforce CRLF for common Windows and source files
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.cs text eol=crlf
+*.csproj text eol=crlf
+*.sln text eol=crlf
+
+# Keep Linux shell scripts as LF just in case (optional, remove if unused)
+*.sh text eol=lf
+
+# Ensure binary files are never modified by Git
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.exe binary
+*.dll binary
+*.zip binary
+*.pdf binary
