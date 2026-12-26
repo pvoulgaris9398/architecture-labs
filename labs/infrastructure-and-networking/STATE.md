@@ -24,6 +24,13 @@
   IPv4 and IPv6 host INPUT policies ACCEPT; Docker IPv4 forwarding DROP
   is distinct from host ingress filtering. SSH accepts public keys and
   passwords. Other nodes still need elevated audits.
+- Pilot preflight confirmed a fresh public-key IPv4 connection from the
+  desktop management workstation, no pending user rules, IPv6 enabled in
+  UFW, input/forward defaults DROP and output ACCEPT. Owner confirmed
+  physical console access. Two source-scoped IPv4 SSH allow rules are now
+  staged and verified; UFW remains inactive. Built-in rules include ICMP,
+  DHCP, stateful replies, multicast mDNS and SSDP; review discovery
+  exceptions separately from firewall activation.
 
 ## Decisions
 
@@ -42,8 +49,9 @@
 
 ## Next actions
 
-1. Verify fresh key-only IPv4 management connections, pending UFW rules,
-   IPv6 setting and local recovery access on the selected pilot.
+1. Verify the second management client independently. Both IPv4 SSH
+   allow rules are staged and built-in rules reviewed; desktop key-only
+   connection and physical recovery verified. Enable only after approval.
 2. Complete elevated discovery of the remaining nodes; approve and test
    the pilot host firewall, keeping Docker forwarding separate.
 3. Validate database container persistence and dependencies before changing

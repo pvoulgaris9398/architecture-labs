@@ -30,6 +30,11 @@ control traffic; do not indiscriminately block these protocols. Finalize IPv4
 and IPv6 policy together. Source IP allowlists are not cryptographic identity;
 retain SSH key authentication and evaluate network segmentation later.
 
+The pilot UFW baseline also permits multicast mDNS and SSDP/UPnP before
+user rules. These are explicit discovery exceptions, not proof of a
+strict all-protocol deny. Retain the baseline for initial activation and
+review discovery scope and necessity separately.
+
 ## Name resolution
 
 Use stable router DHCP reservations (confirmed by owner). Keep actual
