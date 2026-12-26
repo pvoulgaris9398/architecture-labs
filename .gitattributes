@@ -9,8 +9,9 @@
 *.csproj text eol=crlf
 *.sln text eol=crlf
 
-# Keep Linux shell scripts as LF just in case (optional, remove if unused)
+# Keep Linux shell scripts LF for execution on Linux and in containers
 *.sh text eol=lf
+*.bash text eol=lf
 
 # Ensure binary files are never modified by Git
 *.png binary

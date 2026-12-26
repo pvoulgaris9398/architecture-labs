@@ -1,6 +1,7 @@
 {
     "window.zoomLevel": 1.5,
     "terminal.integrated.defaultProfile.windows": "Git Bash",
+    "files.eol": "\r\n",
     "files.exclude": {
         "**/.git": true,
         "**/.svn": true,

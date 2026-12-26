@@ -9,6 +9,11 @@
 ## Working conventions
 
 - Prefer Bash syntax for commands, scripts, and documentation.
+- Save new and edited text files with Windows CRLF line endings, including
+  private lab documentation and generated text artifacts. Preserve LF for
+  Linux shell scripts (`.sh`, `.bash`) and files that require LF for correct
+  execution. Follow `.gitattributes` and `.editorconfig`; verify actual
+  working-copy bytes after edits and do not normalize unrelated files.
 - Prefer concise documentation. Suggest substantial documentation or scope expansions and wait for
   approval before adding them.
 - Preserve the user's uncommitted changes. Do not commit, push, publish, or rewrite Git history;

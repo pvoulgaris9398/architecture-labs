@@ -60,7 +60,7 @@ def main():
         directory = ROOT / "local" / "inventory" / args.label
         directory.mkdir(parents=True, exist_ok=True)
         path = directory / f"{stamp}.json"
-        with path.open("x", encoding="utf-8", newline="\n") as file:
+        with path.open("x", encoding="utf-8", newline="\r\n") as file:
             json.dump(data, file, indent=2)
             file.write("\n")
     except (OSError, ValueError, KeyError, TypeError, RuntimeError,
