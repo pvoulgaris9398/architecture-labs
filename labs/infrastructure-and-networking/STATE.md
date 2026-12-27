@@ -1,6 +1,7 @@
 # Current state
 
-**As of:** 2026-12-26  
+**As of:** 2026-12-27
+
 **Status:** In progress
 
 ## Known baseline
@@ -49,9 +50,10 @@
 
 ## Next actions
 
-1. Verify the second management client independently. Both IPv4 SSH
-   allow rules are staged and built-in rules reviewed; desktop key-only
-   connection and physical recovery verified. Enable only after approval.
+1. Owner approved pilot UFW activation on 2026-12-27 after a second
+   successful desktop key-only connection and confirmed console recovery.
+   Enable with an open management session; verify a fresh connection before
+   closing it. The second management workstation remains to be tested.
 2. Complete elevated discovery of the remaining nodes; approve and test
    the pilot host firewall, keeping Docker forwarding separate.
 3. Validate database container persistence and dependencies before changing
