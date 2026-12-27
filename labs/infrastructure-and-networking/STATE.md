@@ -70,6 +70,40 @@
   were changed by the audit. The remaining Linux node still needs an
   elevated audit.
 
+- Windows workstation-to-workstation transfer preflight on 2026-12-27:
+  the owner installed OpenSSH Server on the intended transfer destination
+  (Windows 11) and confirmed sshd running. The active Wi-Fi profile is Public.
+  Initial ICMP echo and TCP 22 from the second workstation both failed.
+  Timing relative to installation is not established; retest after inspecting
+  the listener, startup mode and effective firewall rules. No firewall
+  rule or SSH authentication changes are confirmed. See
+  [Windows OpenSSH setup](docs/windows-openssh.md).
+- Follow-up Windows audit: TCP 22 listening on IPv4 and IPv6 wildcard
+  addresses. All three firewall profiles enabled, default inbound Block
+  and outbound Allow. The active OpenSSH rule is enabled, inbound Allow
+  TCP 22, Private profile only, local/remote addresses Any. The active
+  Wi-Fi profile is Public, so this rule does not apply to that connection.
+  This is a likely explanation for the failed TCP probe, not a complete
+  effective-rule audit. The rule was confirmed locally managed in the
+  persistent store. Proposed change: keep the network profile unchanged and
+  scope the existing local rule to approved IPv4 source/destination
+  addresses on Public and Private profiles. Owner applied the change;
+  ActiveStore confirms the intended source, destination and profiles.
+  The approved workstation's IPv4 TCP 22 retest succeeded. SSH host key
+  verification, authentication, denied-source/IPv6 tests and persistence
+  after reboot remain pending. The client subsequently reached SSH host-key
+  negotiation, accepted a new ED25519 host key and received Permission
+  denied for the public-key-only attempt. Independent fingerprint comparison
+  was subsequently confirmed by the owner. Windows configuration shows
+  a per-user authorized-key file and the default administrators-group
+  override. Neither file exists at the checked paths. Group membership
+  probe invoked the Git Bash utility instead of Windows whoami.exe;
+  repeat with an explicit Windows executable. No authentication change
+  made during the diagnostic. The owner subsequently reports copying
+  the public key to the Windows server and matching key fingerprints.
+  The latest approved-source TCP test succeeds; a fresh key-only SSH
+  login and private transfer still require evidence.
+
 ## Decisions
 
 - Start with SSH-driven inventory and timestamped JSON, not configuration management.
@@ -86,6 +120,11 @@
 - No service, power or network changes made during initial repository setup.
 
 ## Next actions
+
+**Immediate handoff blocker:** Audit the receiving Windows workstation's
+SSH listener, firewall scope and authentication, then validate a private
+transfer between approved workstations. Do not switch profiles or open
+broad inbound access as a shortcut.
 
 1. On the second Linux node, inspect database container deployment metadata,
    persistent mounts, image identity, restart policy and dependencies

@@ -18,6 +18,7 @@ not provide the same independent enforcement boundary as a cloud NSG.
 | --- | --- |
 | `STATE.md` | Public, sanitized progress and next actions |
 | `docs/network-policy.md` | Proposed policy, controls and acceptance checks |
+| `docs/windows-openssh.md` | Windows SSH installation and verification |
 | `scripts/inventory.py` | Read-only Linux inventory, JSON to stdout |
 | `scripts/collect.py` | SSH collection, validation and timestamped local snapshots |
 | `scripts/audit-security.sh` | Elevated read-only host firewall/SSH and Docker audit |
