@@ -24,7 +24,7 @@
 - Elevated audit completed on the selected Linux pilot: UFW inactive,
   IPv4 and IPv6 host INPUT policies ACCEPT; Docker IPv4 forwarding DROP
   is distinct from host ingress filtering. SSH accepts public keys and
-  passwords. Other nodes still need elevated audits.
+  passwords. This is the historical pre-activation baseline.
 - Pilot preflight confirmed a fresh public-key IPv4 connection from the
   desktop management workstation, no pending user rules, IPv6 enabled in
   UFW, input/forward defaults DROP and output ACCEPT. Owner confirmed
@@ -56,6 +56,19 @@
   the existing key fixed batch login; screenshot verifies the second
   management source and successful key-only authentication. The pilot
   host firewall baseline is validated for the tested paths and reboot.
+- The reusable elevated audit helper ran successfully on a second Linux
+  node on 2026-12-27; all 11 elevated checks returned zero and the native
+  Docker inventory completed. UFW is inactive with no user rules; IPv4
+  and IPv6 filter INPUT policies ACCEPT. Configured UFW defaults are
+  input/forward DROP, output ACCEPT, with IPv6 enabled. Docker's IPv4
+  FORWARD policy is DROP, IPv6 FORWARD ACCEPT; both DOCKER-USER chains
+  are empty. Native Docker Engine 29.3.1 is active. A running database
+  publishes TCP 5432 on both wildcard address families, with IPv4 Docker
+  DNAT and accept rules and IPv4/IPv6 proxy listeners. A stopped admin UI
+  retains wildcard port mappings. Actual off-host reachability is untested.
+  SSH accepts passwords and keys; TCP forwarding is enabled. No settings
+  were changed by the audit. The remaining Linux node still needs an
+  elevated audit.
 
 ## Decisions
 
@@ -74,16 +87,27 @@
 
 ## Next actions
 
-1. Run the reusable read-only elevated audit on the next Linux node;
-   validate the helper in a normal Git Bash terminal. Both management
-   sources now verified on the pilot. Keep container publishing separate.
-2. Review the remaining nodes before applying approved host firewall
-   changes, keeping Docker forwarding separate.
-3. Validate database container persistence and dependencies before changing
-   publishing; preserve data and test API/tunnel access.
-4. Apply and verify one approved ingress control at a time, including IPv6.
+1. On the second Linux node, inspect database container deployment metadata,
+   persistent mounts, image identity, restart policy and dependencies
+   read-only. Locate deployment definitions and review backup/restore
+   readiness without collecting secrets. Do not recreate containers yet.
+2. Confirm both management sources and local recovery on that node; review
+   its UFW baseline and Docker exposure before approving any change.
+3. Audit the remaining Linux node using the verified read-only helper.
+4. Apply and verify one approved ingress control at a time, including
+   IPv6 and Docker publishing. Validate denied direct database access
+   and successful authorized API/tunnel access; preserve existing data.
 5. Evaluate CPU/GPU/NPU suitability, UPS monitoring and telemetry exporters.
 6. Add Windows inventory and explore virtualization/dual boot only after baseline.
+
+## Session handoff
+
+Read this file together with the lab's AGENTS.md, network policy and
+ignored local/STATE.md. The private directory contains the machine register,
+historical evidence and audit snapshots; it is not synchronized by Git.
+When moving to another workstation, synchronize tracked changes through
+the owner's Git workflow and transfer private evidence separately using
+an approved private method. Never add the local directory to public Git.
 
 Initial pilot IPv4 and IPv6 tests support the host ingress hypothesis;
 full validation, including Docker forwarding and recovery, is incomplete.
