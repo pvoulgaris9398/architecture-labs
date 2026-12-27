@@ -35,8 +35,21 @@
 - On 2026-12-27 the owner activated UFW on the pilot. Screenshot evidence
   confirms active status, persistent startup enablement, both scoped SSH
   rules, IPv4/IPv6 INPUT DROP and successful fresh desktop SSH. The local
-  capture failed because its output directory was not found. Reject/deny
-  behavior, laptop management, forwarding and reboot checks remain pending.
+  capture initially failed but was successfully repeated. Desktop IPv4
+  TCP probe: SSH open; SMB/NetBIOS and WSD timed out while those services
+  were still listening. This supports the intended host ingress policy.
+  A non-management Linux peer also timed out connecting to SSH from its
+  reserved IPv4 address. On IPv6 the same peer received an ICMP echo
+  reply but TCP 22/139/445 timed out. Kernel logs corroborate IPv4 WSD
+  and unauthorized IPv4/IPv6 SSH blocks. Both FORWARD policies DROP;
+  Docker chains precede UFW forwarding and DOCKER-USER is empty. Native
+  Docker Engine 29.3.1 is confirmed active; no running containers. The
+  CLI context was corrected from an unavailable Docker Desktop socket
+  to the native engine; plain Docker CLI access verified. A controlled
+  reboot changed the boot ID; fresh desktop SSH succeeded, UFW active with
+  both allow rules and IPv4/IPv6 INPUT DROP, native Docker active and CLI
+  context retained. Post-reboot denied-traffic and laptop management checks
+  remain pending.
 
 ## Decisions
 
@@ -55,10 +68,9 @@
 
 ## Next actions
 
-1. Recapture post-activation firewall evidence from the lab directory;
-   test allowed SSH and denied connections to existing listeners from
-   authorized clients. Verify IPv6, the second management workstation,
-   container forwarding and eventual reboot persistence.
+1. Repeat pilot traffic probes after verified reboot persistence; verify
+   the second management workstation. Keep container publishing validation
+   separate and establish a repeatable host-hardening procedure.
 2. Complete elevated discovery of the remaining nodes; approve and test
    the pilot host firewall, keeping Docker forwarding separate.
 3. Validate database container persistence and dependencies before changing
@@ -67,4 +79,5 @@
 5. Evaluate CPU/GPU/NPU suitability, UPS monitoring and telemetry exporters.
 6. Add Windows inventory and explore virtualization/dual boot only after baseline.
 
-No security or recovery measurement has yet established the hypothesis.
+Initial pilot IPv4 and IPv6 tests support the host ingress hypothesis;
+full validation, including Docker forwarding and recovery, is incomplete.
