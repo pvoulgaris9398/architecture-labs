@@ -1,6 +1,6 @@
 # Proposed network security policy
 
-**Status:** Pilot host firewall active; traffic validation and database changes pending.
+**Status:** Pilot host firewall validated for tested paths and normal reboot; remaining nodes and container publishing pending.
 
 ## Intent
 

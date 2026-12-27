@@ -48,8 +48,14 @@
   to the native engine; plain Docker CLI access verified. A controlled
   reboot changed the boot ID; fresh desktop SSH succeeded, UFW active with
   both allow rules and IPv4/IPv6 INPUT DROP, native Docker active and CLI
-  context retained. Post-reboot denied-traffic and laptop management checks
-  remain pending.
+  context retained. Post-reboot desktop TCP probe reproduced SSH open
+  and SMB/NetBIOS/WSD timeouts. Owner reports the second management
+  workstation is online; interactive passphrase-protected SSH succeeds.
+  Debug shows server accepts the offered key but local agent has no loaded
+  identities, so batch authentication could not unlock the key. Loading
+  the existing key fixed batch login; screenshot verifies the second
+  management source and successful key-only authentication. The pilot
+  host firewall baseline is validated for the tested paths and reboot.
 
 ## Decisions
 
@@ -68,11 +74,11 @@
 
 ## Next actions
 
-1. Repeat pilot traffic probes after verified reboot persistence; verify
-   the second management workstation. Keep container publishing validation
-   separate and establish a repeatable host-hardening procedure.
-2. Complete elevated discovery of the remaining nodes; approve and test
-   the pilot host firewall, keeping Docker forwarding separate.
+1. Run the reusable read-only elevated audit on the next Linux node;
+   validate the helper in a normal Git Bash terminal. Both management
+   sources now verified on the pilot. Keep container publishing separate.
+2. Review the remaining nodes before applying approved host firewall
+   changes, keeping Docker forwarding separate.
 3. Validate database container persistence and dependencies before changing
    publishing; preserve data and test API/tunnel access.
 4. Apply and verify one approved ingress control at a time, including IPv6.

@@ -20,6 +20,7 @@ not provide the same independent enforcement boundary as a cloud NSG.
 | `docs/network-policy.md` | Proposed policy, controls and acceptance checks |
 | `scripts/inventory.py` | Read-only Linux inventory, JSON to stdout |
 | `scripts/collect.py` | SSH collection, validation and timestamped local snapshots |
+| `scripts/audit-security.sh` | Elevated read-only host firewall/SSH and Docker audit |
 | `tests/` | Offline collector tests |
 | `local/STATE.md` | Private machine-specific history (ignored) |
 | `local/inventory/` | Private, dated evidence (ignored) |
@@ -51,6 +52,18 @@ Raw data includes network addresses, service names and hardware details; do not
 publish it. Root-only firewall data may be unavailable to an ordinary SSH user.
 If needed, run the collector locally with authorized elevated privileges and
 store the resulting JSON privately; do not grant access just for discovery.
+
+For an elevated, read-only security baseline, use an existing verified
+SSH alias and a local SSH agent with the authorized key loaded:
+
+```bash
+bash -n scripts/audit-security.sh
+bash scripts/audit-security.sh node-a
+```
+
+The script prompts for the remote sudo password if required and saves raw
+output to `local/security/`. Command failures are recorded; missing tools
+are not proof of absent controls. No firewall or Docker settings are changed.
 
 Windows nodes will use a separate native inventory adapter; the Linux collector
 is not a Windows inventory script. Record Windows evidence privately until that
