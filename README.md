@@ -64,13 +64,15 @@ Each lab should document:
 
 ## Status
 
+Read each lab's `STATE.md` for its latest handoff, evidence and next actions.
+
 | Lab | Question | Technologies | Status |
 | --- | --- | --- | --- |
 | [API load test](labs/api-load-test-example/README.md) | How do SQL query latency and indexing affect API latency and connection-pool pressure? | .NET 10, SQL Server, k6, OpenTelemetry, Prometheus, Grafana | In progress |
 | [Distributed app example](labs/distributed-app-example/README.md) | How do cache-aside reads, synchronous gRPC calls, and asynchronous messages interact in a polyglot system? | React, .NET 10, Python, PostgreSQL, Redis, RabbitMQ, OpenTelemetry, Prometheus, Grafana, Jaeger | In progress |
 | [Infrastructure and networking](labs/infrastructure-and-networking/README.md) | Can a heterogeneous home lab enforce explicit inbound access and recover predictably? | Linux, SSH, Python, host firewalls, Docker networking | In progress |
 | [Log returns storage](labs/log-returns-range-query/README.md) | How does SQL Server rowstore compare with columnstore for log-return range queries? | SQL Server 2025 | In progress |
-| [Realtime communication](labs/realtime-communication-lab/README.md) | How do realtime transports, brokers, and delivery controls compare under equivalent workloads? | .NET 10, WebSockets, SSE, long polling; SignalR, gRPC streaming, RabbitMQ, Kafka, and MQTT planned | In progress |
+| [Realtime communication](labs/realtime-communication-lab/README.md) | How do realtime transports, brokers, and delivery controls compare under equivalent workloads? | .NET 10, WebSockets, SSE, long polling, gRPC streaming; SignalR, RabbitMQ, Kafka, and MQTT planned | In progress |
 
 The first lab was migrated from the standalone `api-load-test-example` repository. Its
 [source provenance](labs/api-load-test-example/SOURCE.md) records the originating repository and

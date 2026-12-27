@@ -1,3 +1,11 @@
+---
+title: "Architecture Labs Agent Guidance"
+description: "Canonical coding-agent instructions for Architecture Labs."
+type: "agent-guidance"
+scope: "."
+tags: ["architecture-labs", "monorepo", "architecture", "agent-guidance"]
+---
+
 # Repository guidance
 
 ## Repository identity
@@ -87,7 +95,22 @@
 ## Documentation and public safety
 
 - Write documentation for an external reader who has no prior conversation context.
+- Include relevant YAML frontmatter at the start of every new or substantively edited
+  repository-authored Markdown document, including guidance, state, README, decisions,
+  results and private lab notes. Use `title`, `description`, `type`, `scope` (repository-relative
+  directory, or `.` for the root), and a `tags` list of specific, consistent lowercase kebab-case
+  topics. Include other useful metadata such as `status`, `date` or `classification` when appropriate;
+  keep all metadata accurate and avoid sensitive details in public documents.
+- Preserve existing meaningful frontmatter fields and add missing metadata when updating a document.
+  Do not retrofit unrelated existing documents solely to normalize metadata without approval.
+- For every `AGENTS.md`, maintain a sibling `CLAUDE.md` with relevant YAML frontmatter and the
+  Claude Code import `@AGENTS.md` in its body. `AGENTS.md` is the canonical guidance; do not copy
+  its rules into `CLAUDE.md`. Add Claude-specific instructions only if genuinely necessary.
 - Keep the root catalog and status current whenever labs are added, renamed, or completed.
+- Maintain each lab's `STATE.md` as the concise session handoff: current status, dated evidence,
+  limitations and next actions. Read it with the nearest `AGENTS.md` before resuming. Update it
+  after meaningful progress; distinguish historical evidence from fresh validation. Keep private
+  details and raw captures only in ignored local storage.
 - Update commands, environment variables, diagrams, expected results, and cleanup instructions
   whenever their implementation changes.
 - Never commit credentials, private data, proprietary source, employer or customer information, or

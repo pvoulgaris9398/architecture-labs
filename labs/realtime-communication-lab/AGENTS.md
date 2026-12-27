@@ -1,3 +1,11 @@
+---
+title: "Realtime Communication Agent Guidance"
+description: "Canonical coding-agent instructions for Realtime Communication."
+type: "agent-guidance"
+scope: "labs/realtime-communication-lab"
+tags: ["architecture-labs", "realtime", "websocket", "sse", "long-polling", "grpc", "benchmarking", "agent-guidance"]
+---
+
 # Realtime communication lab guidance
 
 This file extends the repository-root `AGENTS.md`. Run commands for an implementation from that
@@ -17,3 +25,5 @@ implementation's directory.
 - Do not run load tests or destructive Docker cleanup without explicit approval.
 - Update the root README and this lab's status when an implementation becomes runnable or a result
   is recorded.
+
+- Read `STATE.md` before resuming and update it after meaningful progress or new evidence.

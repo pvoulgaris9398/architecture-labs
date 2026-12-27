@@ -8,6 +8,10 @@ otherwise.
 log and trace backend while preserving the OpenTelemetry Collector as the boundary for a possible
 future Loki and Tempo comparison.
 
+Historical implementation milestones below predate the shared observability migration.
+Current Collector, Seq, Prometheus and Grafana ownership is documented in ADR 0003 and
+[STATE.md](STATE.md).
+
 ## 1. Define correlation and retention conventions
 
 - [x] Document the fields used across the stack: `trace_id`, `span_id`, `request_id`, `test_id`,
@@ -154,7 +158,9 @@ The repeatable disabled-versus-enabled comparison harness is documented in
 remaining evidence are intentionally still pending.
 
 - [x] Compare baseline throughput and latency with telemetry disabled and enabled.
-- [ ] Measure log and trace volume during both load-test scenarios.
+- [ ] Measure log and trace volume during both load-test scenarios (the August 3 table-scan
+  comparison is recorded in [results](results/2026-08-03-telemetry-volume.md); the
+  connection-pool scenario still needs volume evidence).
 - [ ] Verify all errors and slow traces survive the sampling policy.
 - [ ] Test Collector, Seq, and Prometheus outages independently and document their effects.
 - [ ] Confirm retention limits prevent unbounded local disk growth.

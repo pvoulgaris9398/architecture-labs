@@ -1,5 +1,7 @@
 # Distributed app example
 
+See [STATE.md](STATE.md) for the current session handoff and recorded evidence.
+
 Status: **In progress**
 
 This lab is a local polyglot application for exploring synchronous and asynchronous communication

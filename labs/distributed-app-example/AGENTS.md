@@ -1,3 +1,11 @@
+---
+title: "Distributed Application Agent Guidance"
+description: "Canonical coding-agent instructions for Distributed Application."
+type: "agent-guidance"
+scope: "labs/distributed-app-example"
+tags: ["architecture-labs", "distributed-systems", "dotnet", "python", "grpc", "rabbitmq", "redis", "observability", "agent-guidance"]
+---
+
 # Distributed app lab guidance
 
 This file extends the repository-root `AGENTS.md`. Run lab commands from this directory.
@@ -15,3 +23,5 @@ This file extends the repository-root `AGENTS.md`. Run lab commands from this di
 - Validate .NET source changes with `dotnet build DistributedAppExample.slnx` and Compose changes
   with `docker compose --env-file .env.example config --quiet` before claiming the end-to-end flow
   works.
+
+- Read `STATE.md` before resuming and update it after meaningful progress or new evidence.

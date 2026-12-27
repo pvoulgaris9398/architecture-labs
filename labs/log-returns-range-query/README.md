@@ -1,5 +1,7 @@
 # SQL Server Log Returns Storage
 
+See [STATE.md](STATE.md) for the current session handoff and recorded evidence.
+
 Status: in progress
 
 ## Question

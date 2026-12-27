@@ -1,5 +1,7 @@
 # API load test and observability example
 
+See [STATE.md](STATE.md) for the current session handoff and recorded evidence.
+
 > Architecture Labs entry: this lab was migrated from the standalone
 > [api-load-test-example repository](https://github.com/pvoulgaris9398/api-load-test-example).
 > See [SOURCE.md](SOURCE.md) for migration provenance.

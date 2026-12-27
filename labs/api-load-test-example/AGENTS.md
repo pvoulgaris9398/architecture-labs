@@ -1,3 +1,11 @@
+---
+title: "API Load Test Agent Guidance"
+description: "Canonical coding-agent instructions for API Load Test."
+type: "agent-guidance"
+scope: "labs/api-load-test-example"
+tags: ["architecture-labs", "api", "load-testing", "dotnet", "sql-server", "k6", "observability", "agent-guidance"]
+---
+
 # Repository guidance
 
 This file applies to `labs/api-load-test-example` and extends the Architecture Labs root
@@ -96,3 +104,5 @@ git diff --check
   standalone stack under `shared/observability` first.
 - If Docker validation emits only a sandbox-related warning about the user's Docker config but
   exits successfully, report the warning rather than treating the configuration as invalid.
+
+- Read `STATE.md` before resuming and update it after meaningful progress or new evidence.

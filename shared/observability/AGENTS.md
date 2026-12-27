@@ -1,3 +1,11 @@
+---
+title: "Shared Observability Agent Guidance"
+description: "Canonical coding-agent instructions for Shared Observability."
+type: "agent-guidance"
+scope: "shared/observability"
+tags: ["architecture-labs", "observability", "opentelemetry", "prometheus", "grafana", "seq", "jaeger", "agent-guidance"]
+---
+
 # Shared observability guidance
 
 This file extends the repository-root `AGENTS.md`. Run support-stack commands from this directory.

@@ -1,3 +1,11 @@
+---
+title: "Infrastructure and Networking State"
+description: "Current progress, recorded evidence, limitations and next actions for Infrastructure and Networking."
+type: "session-state"
+scope: "labs/infrastructure-and-networking"
+tags: ["architecture-labs", "infrastructure", "networking", "security", "linux", "windows", "ssh", "docker", "state", "handoff"]
+---
+
 # Current state
 
 **As of:** 2026-12-27
@@ -132,9 +140,10 @@
 ## Next actions
 
 **Handoff:** The Windows SSH private transfer completed successfully.
-Continue from the destination checkout once tracked documentation is
-synchronized. The remaining Windows firewall acceptance checks can be
-performed separately.
+Private state and the inventory/security directories are present in the current
+checkout. Continue with the read-only Linux deployment review below; the
+remaining Windows firewall acceptance checks can be performed separately.
+Presence does not establish byte-for-byte equivalence of transferred files.
 
 1. On the second Linux node, inspect database container deployment metadata,
    persistent mounts, image identity, restart policy and dependencies

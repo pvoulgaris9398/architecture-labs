@@ -1,5 +1,7 @@
 # Realtime communication lab
 
+See [STATE.md](STATE.md) for the current session handoff and recorded evidence.
+
 Status: **In progress**. WebSocket is complete; SSE, long polling, and gRPC server streaming are
 runnable; the other comparisons are planned.
 
