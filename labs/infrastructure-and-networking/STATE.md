@@ -29,9 +29,14 @@
   desktop management workstation, no pending user rules, IPv6 enabled in
   UFW, input/forward defaults DROP and output ACCEPT. Owner confirmed
   physical console access. Two source-scoped IPv4 SSH allow rules are now
-  staged and verified; UFW remains inactive. Built-in rules include ICMP,
+  staged and verified. Built-in rules include ICMP,
   DHCP, stateful replies, multicast mDNS and SSDP; review discovery
   exceptions separately from firewall activation.
+- On 2026-12-27 the owner activated UFW on the pilot. Screenshot evidence
+  confirms active status, persistent startup enablement, both scoped SSH
+  rules, IPv4/IPv6 INPUT DROP and successful fresh desktop SSH. The local
+  capture failed because its output directory was not found. Reject/deny
+  behavior, laptop management, forwarding and reboot checks remain pending.
 
 ## Decisions
 
@@ -50,10 +55,10 @@
 
 ## Next actions
 
-1. Owner approved pilot UFW activation on 2026-12-27 after a second
-   successful desktop key-only connection and confirmed console recovery.
-   Enable with an open management session; verify a fresh connection before
-   closing it. The second management workstation remains to be tested.
+1. Recapture post-activation firewall evidence from the lab directory;
+   test allowed SSH and denied connections to existing listeners from
+   authorized clients. Verify IPv6, the second management workstation,
+   container forwarding and eventual reboot persistence.
 2. Complete elevated discovery of the remaining nodes; approve and test
    the pilot host firewall, keeping Docker forwarding separate.
 3. Validate database container persistence and dependencies before changing

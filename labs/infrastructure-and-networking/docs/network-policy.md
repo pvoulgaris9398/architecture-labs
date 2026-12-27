@@ -1,6 +1,6 @@
 # Proposed network security policy
 
-**Status:** Management and database access intent approved; implementation pending.
+**Status:** Pilot host firewall active; traffic validation and database changes pending.
 
 ## Intent
 
