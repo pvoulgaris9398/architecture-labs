@@ -101,8 +101,18 @@
   repeat with an explicit Windows executable. No authentication change
   made during the diagnostic. The owner subsequently reports copying
   the public key to the Windows server and matching key fingerprints.
-  The latest approved-source TCP test succeeds; a fresh key-only SSH
-  login and private transfer still require evidence.
+  The latest approved-source TCP test succeeds. The owner subsequently
+  reports a successful public-key-only SSH login from the approved
+  workstation. The owner subsequently verified IPv4 echo replies from
+  the approved client to the reserved address, short hostname and
+  home.arpa alias (four replies each, zero loss). All names resolve to
+  the reserved IPv4 address. The proposed source-scoped ICMPv4 echo rule
+  still needs effective-rule inspection; no denied-source ping test
+  was performed. The owner subsequently completed the private SCP transfer
+  with strict host-key checking and public-key authentication: all 18 files
+  reported 100% transfer and destination count matched. No independent
+  content hash comparison performed. Denied-source/IPv6 and reboot tests
+  remain pending.
 
 ## Decisions
 
@@ -121,10 +131,10 @@
 
 ## Next actions
 
-**Immediate handoff blocker:** Audit the receiving Windows workstation's
-SSH listener, firewall scope and authentication, then validate a private
-transfer between approved workstations. Do not switch profiles or open
-broad inbound access as a shortcut.
+**Handoff:** The Windows SSH private transfer completed successfully.
+Continue from the destination checkout once tracked documentation is
+synchronized. The remaining Windows firewall acceptance checks can be
+performed separately.
 
 1. On the second Linux node, inspect database container deployment metadata,
    persistent mounts, image identity, restart policy and dependencies

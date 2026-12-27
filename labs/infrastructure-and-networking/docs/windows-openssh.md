@@ -7,8 +7,10 @@ Private networks with unrestricted addresses; the active Wi-Fi profile is
 Public. The owner subsequently scoped the existing rule to the approved
 IPv4 source and destination, with Public and Private profile applicability.
 The effective rule and approved-source TCP 22 connectivity were verified.
-SSH authentication, transfer, denied-source/IPv6 tests and normal reboot
-persistence remain pending.
+SSH public-key authentication and a private SCP transfer were subsequently
+successful. Destination file count matched the source; independent content
+hash comparison was not performed. Denied-source/IPv6 tests and normal
+reboot persistence remain pending.
 
 ## Install from the local console
 
@@ -76,7 +78,23 @@ powershell.exe -NoProfile -Command \
   'Test-NetConnection -ComputerName 192.0.2.10 -Port 22'
 ```
 
-A ping timeout does not establish TCP failure. Test TCP separately, then verify
+A ping timeout does not establish TCP failure. If diagnostic echo access
+is approved, scope an independent ICMPv4 type 8 inbound allow rule to the
+approved client and local destination. For example (documentation
+addresses only):
+
+```powershell
+New-NetFirewallRule -Name Lab-ICMPv4-Echo-In-Management `
+    -Direction Inbound -Action Allow -Protocol ICMPv4 -IcmpType 8 `
+    -LocalAddress 192.0.2.10 -RemoteAddress 192.0.2.20 -Profile Public,Private
+```
+
+Test allowed and denied sources separately; disable that named rule to
+roll back. The owner verified echo replies using the reserved address,
+short hostname and home.arpa alias; effective ICMP rule scope and denied
+sources remain pending.
+
+Test TCP separately, then verify
 the SSH host key using a trusted local-console fingerprint. Configure public
 key authentication and test a fresh key-only connection before relying on
 SSH for file transfers. Do not copy private keys between workstations.
